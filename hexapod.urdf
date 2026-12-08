@@ -1,0 +1,234 @@
+<?xml version="1.0"?>
+<robot name="hexapod">
+  <material name="orange"><color rgba="0.95 0.5 0.1 1"/></material>
+  <material name="dark"><color rgba="0.15 0.15 0.18 1"/></material>
+  <link name="base_link">
+    <visual><origin xyz="-0.077915 0.06421 -0.005" rpy="1.5708 0 0"/><geometry><mesh filename="MESH_DIR/body_bottom.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="-0.077915 0.06421 0.0364" rpy="1.5708 0 0"/><geometry><mesh filename="MESH_DIR/body_top.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 -0.002" rpy="0 0 0"/><geometry><box size="0.1 0.066 0.004"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0394" rpy="0 0 0"/><geometry><box size="0.1 0.066 0.004"/></geometry></collision>
+    <inertial><origin xyz="0 0 0.018" rpy="0 0 0"/><mass value="0.35"/><inertia ixx="2.829e-04" iyy="5.396e-04" izz="7.292e-04" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lf_coxa_joint" type="revolute"><parent link="base_link"/><child link="lf_coxa"/><origin xyz="0.0679 0.0392 0" rpy="0 0 0.5236"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lf_coxa">
+    <visual><origin xyz="-0.0063 0.022 0" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/coxa.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.00505 0.007" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 0.0135 0.01605" rpy="1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lf_femur_joint" type="revolute"><parent link="lf_coxa"/><child link="lf_femur"/><origin xyz="0.0166 -0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lf_femur">
+    <visual><origin xyz="-0.0075 -0.002 -0.0075" rpy="0 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lf_tibia_joint" type="revolute"><parent link="lf_femur"/><child link="lf_tibia"/><origin xyz="0.055 0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lf_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.021 -0.00505" rpy="1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lf_foot_joint" type="fixed"><parent link="lf_tibia"/><child link="lf_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="lf_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="lf_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="lf_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <joint name="lm_coxa_joint" type="revolute"><parent link="base_link"/><child link="lm_coxa"/><origin xyz="0 0.0542 0" rpy="0 0 1.5708"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lm_coxa">
+    <visual><origin xyz="-0.0063 0.022 0" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/coxa.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.00505 0.007" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 0.0135 0.01605" rpy="1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lm_femur_joint" type="revolute"><parent link="lm_coxa"/><child link="lm_femur"/><origin xyz="0.0166 -0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lm_femur">
+    <visual><origin xyz="-0.0075 -0.002 -0.0075" rpy="0 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lm_tibia_joint" type="revolute"><parent link="lm_femur"/><child link="lm_tibia"/><origin xyz="0.055 0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lm_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.021 -0.00505" rpy="1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lm_foot_joint" type="fixed"><parent link="lm_tibia"/><child link="lm_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="lm_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="lm_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="lm_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <joint name="lr_coxa_joint" type="revolute"><parent link="base_link"/><child link="lr_coxa"/><origin xyz="-0.0679 0.0392 0" rpy="0 0 2.618"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lr_coxa">
+    <visual><origin xyz="-0.0063 0.022 0" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/coxa.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.00505 0.007" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 0.0135 0.01605" rpy="1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 -0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lr_femur_joint" type="revolute"><parent link="lr_coxa"/><child link="lr_femur"/><origin xyz="0.0166 -0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lr_femur">
+    <visual><origin xyz="-0.0075 -0.002 -0.0075" rpy="0 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lr_tibia_joint" type="revolute"><parent link="lr_femur"/><child link="lr_tibia"/><origin xyz="0.055 0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="lr_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.021 -0.00505" rpy="1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="lr_foot_joint" type="fixed"><parent link="lr_tibia"/><child link="lr_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="lr_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="lr_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="lr_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <joint name="rf_coxa_joint" type="revolute"><parent link="base_link"/><child link="rf_coxa"/><origin xyz="0.0679 -0.0392 0" rpy="0 0 -0.5236"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rf_coxa">
+    <visual><origin xyz="0.1521 -0.022 0" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/coxa_mirror.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.00505 0.007" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 -0.0135 0.01605" rpy="-1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rf_femur_joint" type="revolute"><parent link="rf_coxa"/><child link="rf_femur"/><origin xyz="0.0166 0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rf_femur">
+    <visual><origin xyz="-0.0075 0.002 0.0075" rpy="3.1416 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rf_tibia_joint" type="revolute"><parent link="rf_femur"/><child link="rf_tibia"/><origin xyz="0.055 -0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rf_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.021 -0.00505" rpy="-1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 -0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rf_foot_joint" type="fixed"><parent link="rf_tibia"/><child link="rf_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="rf_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rf_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="rf_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <joint name="rm_coxa_joint" type="revolute"><parent link="base_link"/><child link="rm_coxa"/><origin xyz="0 -0.0542 0" rpy="0 0 -1.5708"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rm_coxa">
+    <visual><origin xyz="0.1521 -0.022 0" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/coxa_mirror.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.00505 0.007" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 -0.0135 0.01605" rpy="-1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rm_femur_joint" type="revolute"><parent link="rm_coxa"/><child link="rm_femur"/><origin xyz="0.0166 0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rm_femur">
+    <visual><origin xyz="-0.0075 0.002 0.0075" rpy="3.1416 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rm_tibia_joint" type="revolute"><parent link="rm_femur"/><child link="rm_tibia"/><origin xyz="0.055 -0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rm_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.021 -0.00505" rpy="-1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 -0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rm_foot_joint" type="fixed"><parent link="rm_tibia"/><child link="rm_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="rm_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rm_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="rm_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <joint name="rr_coxa_joint" type="revolute"><parent link="base_link"/><child link="rr_coxa"/><origin xyz="-0.0679 -0.0392 0" rpy="0 0 -2.618"/><axis xyz="0 0 1"/>
+    <limit lower="-1.1" upper="1.1" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rr_coxa">
+    <visual><origin xyz="0.1521 -0.022 0" rpy="0 0 1.5708"/><geometry><mesh filename="MESH_DIR/coxa_mirror.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.00505 0.007" rpy="0 0 -1.5708"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual><origin xyz="0.0166 -0.0135 0.01605" rpy="-1.5708 -1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><geometry><box size="0.028 0.024 0.03"/></geometry></collision>
+    <inertial><origin xyz="0.008 0.002 0.017" rpy="0 0 0"/><mass value="0.025"/><inertia ixx="4.144e-06" iyy="4.144e-06" izz="3.750e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rr_femur_joint" type="revolute"><parent link="rr_coxa"/><child link="rr_femur"/><origin xyz="0.0166 0.0153 0.011" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rr_femur">
+    <visual><origin xyz="-0.0075 0.002 0.0075" rpy="3.1416 0 0"/><geometry><mesh filename="MESH_DIR/femur.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0.0275 0 0" rpy="0 0 0"/><geometry><box size="0.05 0.004 0.01"/></geometry></collision>
+    <inertial><origin xyz="0.0275 0 0" rpy="0 0 0"/><mass value="0.006"/><inertia ixx="1.205e-07" iyy="2.563e-06" izz="2.458e-06" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rr_tibia_joint" type="revolute"><parent link="rr_femur"/><child link="rr_tibia"/><origin xyz="0.055 -0.0078 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="0.6" velocity="6.0"/><dynamics damping="0.01"/></joint>
+  <link name="rr_tibia">
+    <visual><origin xyz="0.016 -0.0025 0.01435" rpy="0 3.1416 0"/><geometry><mesh filename="MESH_DIR/tibia.stl" scale="0.001 0.001 0.001"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.021 -0.00505" rpy="-1.5708 1.5708 0"/><geometry><mesh filename="MESH_DIR/servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision><origin xyz="0 0 -0.04" rpy="0 0 0"/><geometry><box size="0.01 0.005 0.056"/></geometry></collision>
+    <inertial><origin xyz="0 -0.005 -0.02" rpy="0 0 0"/><mass value="0.018"/><inertia ixx="6.000e-06" iyy="5.784e-06" izz="9.840e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="rr_foot_joint" type="fixed"><parent link="rr_tibia"/><child link="rr_foot"/><origin xyz="0 0 -0.0726" rpy="0 0 0"/></joint>
+  <link name="rr_foot">
+    <collision><geometry><sphere radius="0.003"/></geometry></collision>
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="6.000e-09" iyy="6.000e-09" izz="6.000e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <gazebo reference="rr_foot_joint"><preserveFixedJoint>false</preserveFixedJoint></gazebo>
+  <gazebo reference="rr_tibia"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lf_coxa_joint</joint_name><topic>/hex/lf_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lf_femur_joint</joint_name><topic>/hex/lf_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lf_tibia_joint</joint_name><topic>/hex/lf_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lm_coxa_joint</joint_name><topic>/hex/lm_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lm_femur_joint</joint_name><topic>/hex/lm_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lm_tibia_joint</joint_name><topic>/hex/lm_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lr_coxa_joint</joint_name><topic>/hex/lr_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lr_femur_joint</joint_name><topic>/hex/lr_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>lr_tibia_joint</joint_name><topic>/hex/lr_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rf_coxa_joint</joint_name><topic>/hex/rf_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rf_femur_joint</joint_name><topic>/hex/rf_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rf_tibia_joint</joint_name><topic>/hex/rf_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rm_coxa_joint</joint_name><topic>/hex/rm_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rm_femur_joint</joint_name><topic>/hex/rm_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rm_tibia_joint</joint_name><topic>/hex/rm_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rr_coxa_joint</joint_name><topic>/hex/rr_coxa_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rr_femur_joint</joint_name><topic>/hex/rr_femur_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+  <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>rr_tibia_joint</joint_name><topic>/hex/rr_tibia_joint</topic><use_velocity_commands>true</use_velocity_commands><p_gain>15</p_gain><cmd_max>6</cmd_max><cmd_min>-6</cmd_min></plugin></gazebo>
+</robot>
